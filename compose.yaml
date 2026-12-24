@@ -1,0 +1,24 @@
+services:
+  web:
+    container_name: mini-heroku-web
+    image: nginx:alpine
+    volumes:
+      - ./web:/usr/share/nginx/html:ro
+    expose:
+      - "80"
+    restart: unless-stopped
+    networks:
+      - internal
+  
+  api:
+    container_name: mini-heroku-api
+    build: ./api
+    expose:
+      - "8000"
+    restart: unless-stopped
+    networks:
+      - internal
+
+networks:
+  internal:
+    driver: bridge
