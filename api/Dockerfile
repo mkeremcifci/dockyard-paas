@@ -1,12 +1,12 @@
-from python:3.12-slim
+FROM python:3.12-slim
 
 WORKDIR /app
 
-RUN USERADD --create-home --shell /bin/bash appuser
+RUN useradd --create-home --shell /bin/bash appuser
 
-RUN pip install --no-cache-dir --upgrade pip
+RUN pip install --no-cache-dir --upgrade pip && pip install --no-cache-dir fastapi uvicorn
 
-COPY --chown=appuser:appsuer app.py .
+COPY --chown=appuser:appuser app.py .
 
 USER appuser 
 
