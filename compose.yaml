@@ -18,6 +18,20 @@ services:
     restart: unless-stopped
     networks:
       - internal
+  
+  proxy:
+    container_name: mini-heroku-proxy
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./proxy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - web
+      - api
+    restart: unless-stopped
+    networks:
+      - internal
 
 networks:
   internal:
